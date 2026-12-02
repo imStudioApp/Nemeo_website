@@ -1,6 +1,11 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
 import { APP_STORE_URL, IPHONE_STORAGE_GUIDE_PATH, IPHONE_STORAGE_GUIDE_TITLE } from "./site";
+
+export const metadata: Metadata = {
+  verification: { google: "7lnCclBvAIl0Xx5BoyMebV7uFtCSXGp6fCBnWLYqEPI" },
+};
 
 const ASSET_ROOT = `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/assets`;
 const IMAGE_BLUR = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 16'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop stop-color='%23e9e7fb'/%3E%3Cstop offset='.52' stop-color='%23f7f5fb'/%3E%3Cstop offset='1' stop-color='%23d9f0f2'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='8' height='16' fill='url(%23g)'/%3E%3C/svg%3E";
