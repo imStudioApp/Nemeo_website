@@ -28,3 +28,62 @@
 @media(prefers-reduced-motion:no-preference){.phone-device{animation:phoneFloat 6s ease-in-out infinite}.saving-before{animation:pillFloat 5s ease-in-out infinite}.saving-after{animation:pillFloat 5s ease-in-out -2.2s infinite}@keyframes phoneFloat{0%,100%{transform:rotate(3.7deg) translateY(0)}50%{transform:rotate(2.5deg) translateY(-9px)}}@keyframes pillFloat{0%,100%{translate:0 0}50%{translate:0 -6px}}}
 
 .info-note{display:inline-block;margin-top:22px;padding:8px 12px;border-radius:999px;background:#eeebfa;color:#6a63ce;font-size:10px;font-weight:750;text-transform:uppercase;letter-spacing:.08em}.info-content h3{margin:0 0 14px;font-size:16px;letter-spacing:-.02em}.info-content h4{margin:24px 0 10px;font-size:14px;letter-spacing:-.01em}.info-content p+p{margin-top:16px}.info-content ul{margin:14px 0 0;padding-left:1.35rem;color:var(--muted)}.info-content li{padding-left:4px;font-size:14px;line-height:1.75}.info-content li+li{margin-top:10px}.info-content li strong{color:var(--ink)}
+
+.storage-guide .info-hero h1 {
+  max-width: 860px;
+  font-size: clamp(2.5rem, 6vw, 4.25rem);
+  line-height: 1.04;
+  text-wrap: balance;
+}
+
+.storage-guide .info-content section {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+}
+
+.storage-guide .info-content p,
+.storage-guide .info-content li {
+  font-size: 1rem;
+}
+
+.storage-guide .info-content ol {
+  margin: 0;
+  padding-left: 1.5rem;
+  list-style: decimal;
+  color: var(--muted);
+}
+
+.storage-guide .info-content li::marker {
+  color: var(--violet-dark);
+  font-weight: 650;
+}
+
+.storage-guide-example {
+  margin: 1.75rem 0 0;
+}
+
+.storage-guide-screens {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 190px));
+  gap: clamp(.5rem, 2vw, 1rem);
+}
+
+.storage-guide-screens img {
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+}
+
+.storage-guide-example figcaption {
+  max-width: 25rem;
+  margin-top: .75rem;
+  color: var(--muted);
+  font-size: .875rem;
+  line-height: 1.6;
+}
+
+@media (max-width: 680px) {
+  .storage-guide .info-content section {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

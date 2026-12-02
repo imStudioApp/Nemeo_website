@@ -5,9 +5,9 @@ import type { ReactNode } from "react";
 type Section = { title: string; content: ReactNode };
 const ASSET_ROOT = `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/assets`;
 
-export function InfoPage({ eyebrow, title, intro, note, sections }: { eyebrow: string; title: string; intro: string; note?: string; sections: Section[] }) {
+export function InfoPage({ eyebrow, title, intro, note, sections, className }: { eyebrow: string; title: string; intro: string; note?: string; sections: Section[]; className?: string }) {
   return (
-    <main className="info-page">
+    <main className={className ? `info-page ${className}` : "info-page"}>
       <nav className="nav shell">
         <Link className="brand" href="/" aria-label="Nemeo home"><Image className="brand-icon" src={`${ASSET_ROOT}/app-icon.png`} alt="" width={32} height={32} priority /><span>Nemeo</span></Link>
         <Link className="nav-cta" href="/">← Back home</Link>

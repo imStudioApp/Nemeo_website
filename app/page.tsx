@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
+import { APP_STORE_URL, IPHONE_STORAGE_GUIDE_PATH, IPHONE_STORAGE_GUIDE_TITLE } from "./site";
 
 const ASSET_ROOT = `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/assets`;
 const IMAGE_BLUR = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 16'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop stop-color='%23e9e7fb'/%3E%3Cstop offset='.52' stop-color='%23f7f5fb'/%3E%3Cstop offset='1' stop-color='%23d9f0f2'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='8' height='16' fill='url(%23g)'/%3E%3C/svg%3E";
@@ -17,7 +18,7 @@ function Logo() {
 
 function AppStoreButton({ light = false, priority = false }: { light?: boolean; priority?: boolean }) {
   return (
-    <a className={`store-button${light ? " light" : ""}`} href="https://apps.apple.com/app/id6813036038" aria-label="Download Nemeo on the App Store">
+    <a className={`store-button${light ? " light" : ""}`} href={APP_STORE_URL} aria-label="Download Nemeo on the App Store">
       <Image className="apple-logo" src={`${ASSET_ROOT}/apple-logo.svg`} alt="" width={27} height={31} priority={priority} />
       <span><small>Download on the</small><strong>App Store</strong></span>
     </a>
@@ -53,10 +54,10 @@ export default function Home() {
     <main>
       <nav className="nav shell" aria-label="Primary navigation">
         <Logo />
-        <div className="nav-links"><a href="#features">Features</a><Link href="/privacy">Privacy</Link><a href="#features">How it works</a><a href="#faq">FAQ</a></div>
+        <div className="nav-links"><a href="#features">Features</a><Link href="/privacy">Privacy</Link><a href="#features">How it works</a><Link href={IPHONE_STORAGE_GUIDE_PATH}>Storage guide</Link><a href="#faq">FAQ</a></div>
         <a className="nav-cta" href="#download">Get Nemeo <Arrow /></a>
         <div className="mobile-nav-links" aria-label="Site navigation">
-          <a href="#features">Features</a><Link href="/privacy">Privacy</Link><Link href="/terms">Terms</Link><Link href="/support">Support</Link><Link href="/contact">Contact</Link><a href="#faq">FAQ</a>
+          <a href="#features">Features</a><Link href="/privacy">Privacy</Link><Link href="/terms">Terms</Link><Link href="/support">Support</Link><Link href="/contact">Contact</Link><Link href={IPHONE_STORAGE_GUIDE_PATH}>Storage guide</Link><a href="#faq">FAQ</a>
         </div>
       </nav>
 
@@ -84,12 +85,13 @@ export default function Home() {
       </section>
 
       <section className="faq shell" id="faq">
-        <div className="section-heading"><div className="eyebrow"><span>✦</span> Good to know</div><h2>Questions, answered.</h2></div>
+        <div className="section-heading"><div className="eyebrow"><span>✦</span> Good to know</div><h2>Questions, answered.</h2><p><Link className="text-link" href={IPHONE_STORAGE_GUIDE_PATH}>{IPHONE_STORAGE_GUIDE_TITLE}</Link></p></div>
         <div className="faq-list">
           <details><summary>Does Nemeo upload my photos or videos?<span>+</span></summary><p>No. Media processing happens locally on your iPhone. Nemeo does not upload your personal media to a server.</p></details>
           <details><summary>Can I see how much space I’ll save first?<span>+</span></summary><p>Yes. Nemeo shows an estimated optimized size and expected savings before you start.</p></details>
           <details><summary>What happens to my original files?<span>+</span></summary><p>Your originals stay unchanged while processing. You remain in control of the final result.</p></details>
-          <details><summary>Can I optimize both photos and videos?<span>+</span></summary><p>Yes. Nemeo supports separate, purpose-built optimization flows for photos and videos.</p></details>
+          <details><summary>What can I optimize?<span>+</span></summary><p>Nemeo makes videos, photos, and Live Photos take up less space on your iPhone.</p></details>
+          <details><summary>Can I find duplicate photos and clean up my library with swipes?<span>+</span></summary><p>Yes. Nemeo groups similar photos and screenshots so you can compare them and choose what to remove. In the Clean tab, you can also swipe through your library and review the deletion queue before confirming.</p></details>
         </div>
       </section>
 
